@@ -17,6 +17,17 @@ Web del proyecto **Compañero**, un asistente de voz con IA para personas mayore
     └── video/            Vídeo del proyecto (dossier.mp4, comprimido a 720p) y póster
 ```
 
+## Colores y estilos
+
+La paleta azul-verde está definida con variables CSS al principio de `index.html`, `simulacion.html` y `404.html`:
+
+- `--acc`: azul principal (enlaces, bordes y botones).
+- `--acc2`: verde secundario (acentos, cifras y detalles).
+- `--bg`, `--bg2`, `--surface`: fondos claros con degradado suave.
+- `--text`, `--muted`, `--line`: texto y bordes.
+
+Cada página incluye modo claro y modo oscuro automático (`prefers-color-scheme`). Si cambias un color, cámbialo en los tres archivos y en `favicon.svg` para que todo siga igual.
+
 ## Ver la web en local
 
 Abre `index.html` en el navegador, o desde la carpeta:

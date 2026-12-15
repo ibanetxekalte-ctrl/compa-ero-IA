@@ -5,15 +5,30 @@
 <title>Página no encontrada · Compañero</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FFF8EC;color:#0B1F4B;font:20px/1.5 "Atkinson Hyperlegible",Arial,sans-serif;text-align:center;padding:24px}
-h1{font-size:34px;margin:0 0 8px}
-a{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:14px;background:#1D4ED8;color:#fff;font-weight:700;text-decoration:none}
-@media (prefers-color-scheme:dark){body{background:#0E1528;color:#F2F5FF}a{background:#8FB0FF;color:#0E1528}}
+:root{--bg:#F3FAF8;--bg2:#E8F3FF;--surface:#fff;--text:#08243B;--muted:#33566B;--acc:#0A57B5;--acc2:#0B7A5E;--btn-text:#fff;--shadow:0 24px 60px rgba(8,36,59,.16);--glow1:rgba(10,87,181,.16);--glow2:rgba(11,122,94,.18);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#061824;--bg2:#072431;--surface:#0D2836;--text:#EAF6FF;--muted:#A7C2D1;--acc:#8FD4FF;--acc2:#63E0BC;--btn-text:#061824;--shadow:0 24px 60px rgba(0,0,0,.5);--glow1:rgba(143,212,255,.12);--glow2:rgba(99,224,188,.12);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:
+radial-gradient(760px 420px at 18% 0%,var(--glow1),transparent 60%),
+radial-gradient(680px 400px at 88% 10%,var(--glow2),transparent 58%),
+linear-gradient(180deg,var(--bg),var(--bg2));background-repeat:no-repeat;color:var(--text);font:20px/1.5 "Atkinson Hyperlegible",Arial,sans-serif;text-align:center;padding:24px}
+.card{max-width:560px;width:100%;background:var(--surface);border:1px solid var(--acc2);border-radius:28px;padding:44px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.logo{width:64px;height:64px;margin:0 auto 18px}
+.logo .arc{stroke:var(--acc)}
+.logo .dot{fill:var(--acc2)}
+h1{font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+p{margin:0 0 6px;color:var(--muted)}
+a{display:inline-flex;align-items:center;justify-content:center;margin-top:22px;min-height:54px;padding:12px 28px;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--btn-text);font-weight:700;text-decoration:none;box-shadow:0 12px 28px rgba(10,87,181,.26)}
+a:hover{transform:translateY(-2px)}
+a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
 </style>
 </head>
 <body>
-<main>
+<main class="card">
+<svg class="logo" viewBox="0 0 240 240" aria-hidden="true"><path class="arc" d="M160 60 A78 78 0 1 0 160 180" fill="none" stroke-width="34" stroke-linecap="round"/><circle class="dot" cx="116" cy="120" r="40"/></svg>
 <h1>Esta página no existe</h1>
 <p>Puede que el enlace esté mal escrito o que la página se haya movido.</p>
 <a href="/">Ir al inicio</a>
