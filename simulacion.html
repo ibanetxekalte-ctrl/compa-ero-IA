@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Compañero · Simulación del sistema</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#FFF8EC;--surface:#fff;--text:#0B1F4B;--muted:#4A5878;--line:#D9CDB8;--acc:#1D4ED8;--onacc:#fff;--warm:#E8833A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1528;--surface:#17213B;--text:#F2F5FF;--muted:#A9B6D6;--line:#2C3A5E;--acc:#8FB0FF;--onacc:#0E1528;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1528;--surface:#17213B;--text:#F2F5FF;--muted:#A9B6D6;--line:#2C3A5E;--acc:#8FB0FF;--onacc:#0E1528;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Atkinson Hyperlegible',Arial,sans-serif;line-height:1.4}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;align-items:center;gap:14px}
+header svg{width:56px;height:56px;flex:none}
+h1{margin:0;font-size:30px;line-height:1.1}
+h2{margin:0 0 10px;font-size:20px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:16px}
+.lead{margin:22px 0 10px;font-size:18px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns button{min-height:48px;padding:8px 16px;border:2px solid var(--text);border-radius:14px;background:var(--surface);color:var(--text);font:700 16px 'Atkinson Hyperlegible',Arial,sans-serif;cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btns .rst{border-style:dashed;font-weight:400}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.bezel{background:#0B1F4B;border-radius:28px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.screen{--sb:#FFF8EC;--st:#0B1F4B;background:var(--sb);color:var(--st);border-radius:18px;min-height:400px;padding:20px;display:flex;flex-direction:column;gap:16px;transition:background .6s,color .6s}
+.screen.night{--sb:#101A33;--st:#FFE7C2}
+.bar{display:flex;justify-content:space-between;align-items:flex-end}
+.bar #clock{font-size:60px;font-weight:700;line-height:1}
+.bar p{margin:0;font-size:20px}
+.main{flex:1;display:flex}
+.card{flex:1;display:flex;align-items:center;gap:20px;border:4px solid #1D4ED8;background:#DCEBFF;color:#0B1F4B;border-radius:22px;padding:18px 22px;animation:in .4s}
+.card svg{width:72px;height:72px;flex:none;fill:none;stroke:#1D4ED8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card .sm{margin:0;font-size:20px}.card .bg{margin:2px 0 0;font-size:30px;font-weight:700;line-height:1.15}
+.card.warm{border-color:#B25A1B;background:#FFE3BD}.card.warm svg{stroke:#B25A1B}
+.card.alert{border-color:#B42318;background:#FBD5D0}.card.alert svg{stroke:#B42318}
+.card.nightc{border-color:#E8B66B;background:#1C2A52;color:#FFE7C2}.card.nightc svg{stroke:#FFD08A}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips span{border:2px solid currentColor;border-radius:999px;padding:6px 14px;font-size:18px;font-weight:700}
+.voice{margin-top:14px;min-height:76px;border-radius:18px;padding:14px 18px;font-size:19px;background:var(--surface);border:2px solid var(--line)}
+.voice b{display:block;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.voice.me{border-color:var(--warm)}
+.phone{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:16px}
+#feed,#trace{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#feed li{border-radius:14px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);animation:in .4s}
+#feed .t{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:4px}
+.tag{border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px}
+.ok{background:#DCEBFF;color:#0B3A9E}.warn{background:#FFE3BD;color:#7A3B00}.alert{background:#FBD5D0;color:#8A1A10}.info{background:#E7EAF2;color:#33405E}
+.empty{color:var(--muted);font-size:16px}
+.trace{margin-top:18px}
+#trace li{display:flex;gap:10px;font-size:16px;animation:in .4s}
+#trace li::before{content:counter(n);counter-increment:n;flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--onacc);font-weight:700;font-size:14px;display:grid;place-items:center}
+#trace{counter-reset:n}
+.note{margin-top:26px;color:var(--muted);font-size:15px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="index.html" style="color:var(--acc);font-weight:700">Volver a la web de Compañero</a></p>
+<header>
+<svg viewBox="0 0 240 240" role="img" aria-label="Logotipo de Compañero"><path d="M160 60 A78 78 0 1 0 160 180" fill="none" stroke="#1D4ED8" stroke-width="34" stroke-linecap="round"></path><circle cx="116" cy="120" r="40" fill="#E8833A"></circle></svg>
+<div><h1>Compañero</h1><p class="sub">Simulación del sistema · datos de ejemplo</p></div>
+</header>
+
+<p class="lead">Elige una situación y mira qué hace el sistema:</p>
+<div class="btns" id="btns">
+<button data-s="pill" aria-pressed="false">1 · La pastilla</button>
+<button data-s="nores" aria-pressed="false">2 · No contesta</button>
+<button data-s="meal" aria-pressed="false">3 · La comida</button>
+<button data-s="temp" aria-pressed="false">4 · Frío y calor</button>
+<button data-s="night" aria-pressed="false">5 · De noche</button>
+<button data-s="cita" aria-pressed="false">6 · Citas médicas</button>
+<button data-s="help" aria-pressed="false">7 · Pide ayuda</button>
+<button data-s="fall" aria-pressed="false">8 · Posible caída</button>
+<button data-s="inact" aria-pressed="false">9 · Sin movimiento</button>
+<button data-s="batt" aria-pressed="false">10 · Batería baja</button>
+<button id="vz" aria-pressed="false">Voz: apagada</button>
+<button class="rst" id="rst">Reiniciar</button>
+</div>
+
+<div class="grid">
+<section aria-label="Pantalla del dispositivo en casa de Carmen">
+<h2>En casa de Carmen</h2>
+<div class="bezel"><div class="screen" id="screen">
+<div class="bar"><div id="clock">08:55</div><p>Martes, 15 de diciembre</p></div>
+<div class="main" id="main"></div>
+<div class="chips"><span id="chipLight">Luz: normal</span><span id="chipTemp">21 °C · agradable</span></div>
+</div></div>
+<div class="voice" id="voice" aria-live="polite"></div>
+</section>
+<section aria-label="Móvil de la familia y pasos del sistema">
+<div class="phone"><h2>Móvil de la familia</h2><ul id="feed" aria-live="polite"></ul></div>
+<div class="trace"><h2>Qué hace el sistema</h2><ol id="trace"></ol></div>
+</section>
+</div>
+<p class="note">Simulación ilustrativa: Carmen, María y las horas son ficticios. El producto real necesitará validación legal, técnica y con usuarios, y complementa a los servicios de emergencia, no los sustituye.</p>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const P={pill:'<rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/>',fork:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',therm:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',alert:'<circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/>',check:'<circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/>',bat:'<rect x="2" y="8" width="18" height="9" rx="2"/><path d="M22 11v3M6 11v3"/>'};
+const TAG={ok:'Todo bien',warn:'Atención',alert:'Urgente',info:'Aviso'};
+let tok=0,temp=21;
+const clock=t=>$('clock').textContent=t;
+const card=(ic,sm,bg,c='')=>$('main').innerHTML='<div class="card '+c+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+P[ic]+'</svg><div><p class="sm">'+sm+'</p><p class="bg">'+bg+'</p></div></div>';
+let voiceOn=false,speaking=Promise.resolve();
+function speak(t,who){if(!voiceOn||!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('es'));if(vs.length)u.voice=vs[who&&vs.length>1?1:0];u.rate=who?.9:.95;u.pitch=who?.8:1.1;speaking=new Promise(r=>{u.onend=r;u.onerror=r;setTimeout(r,t.length*110+2500)});speechSynthesis.speak(u)}
+const say=t=>{const v=$('voice');v.className='voice';v.innerHTML='<b>Compañero dice</b>'+t;speak(t,0)};
+const me=t=>{const v=$('voice');v.className='voice me';v.innerHTML='<b>Carmen responde</b>'+t;speak(t,1)};
+const trace=t=>{const l=document.createElement('li');l.textContent=t;$('trace').appendChild(l)};
+const notify=(k,t)=>{const l=document.createElement('li');l.innerHTML='<div class="t"><span class="tag '+k+'">'+TAG[k]+'</span><span>'+$('clock').textContent+'</span></div>'+t;const f=$('feed');const e=f.querySelector('.empty');if(e)e.remove();f.prepend(l)};
+const light=t=>$('chipLight').textContent='Luz: '+t;
+function showTemp(){$('chipTemp').textContent=temp+' °C · '+(temp<18?'frío':temp>27?'calor':'agradable')}
+async function setTemp(to,w){while(temp!==to){temp+=temp<to?1:-1;showTemp();await w(230)}}
+function idle(){card('check','Todo en orden','Siguiente: pastilla de las 9:00')}
+function resetUI(){if('speechSynthesis' in window)speechSynthesis.cancel();speaking=Promise.resolve();$('screen').classList.remove('night');clock('08:55');temp=21;showTemp();light('normal');idle();$('voice').className='voice';$('voice').innerHTML='<b>Compañero</b>Aquí aparecerá lo que dice el asistente.';$('feed').innerHTML='<li class="empty">Sin novedades.</li>';$('trace').innerHTML='';document.querySelectorAll('#btns [data-s]').forEach(b=>b.setAttribute('aria-pressed','false'))}
+const S={
+async pill(w){clock('09:00');trace('La agenda indica la pastilla de las 9.');card('pill','Ahora toca','Tomar la pastilla de las 9','');say('Buenos días, Carmen. Es la hora de su pastilla de las 9.');trace('El asistente lo dice en voz alta y lo muestra en pantalla.');await w(3800);me('Ya me la he tomado.');trace('Carmen confirma con la voz; no hace falta tocar nada.');await w(2500);card('check','Hecho','Pastilla de las 9 tomada');clock('09:01');notify('ok','Carmen ha confirmado la pastilla de las 9.');say('Muy bien, gracias. La próxima es a las 14:00, después de comer.');trace('Se registra la toma y se informa a la familia.')},
+async nores(w){clock('09:00');trace('La agenda indica la pastilla de las 9.');card('pill','Ahora toca','Tomar la pastilla de las 9');say('Buenos días, Carmen. Es la hora de su pastilla de las 9.');await w(3500);clock('09:02');trace('Pasan 2 minutos sin respuesta.');say('Carmen, ¿ha podido tomar la pastilla?');await w(3500);clock('09:05');trace('Segundo aviso sin respuesta: se avisa a la familia.');card('pill','Sin confirmar','Pastilla de las 9','warm');notify('warn','Carmen no ha confirmado la pastilla de las 9.');await w(3500);notify('info','María ha enviado un mensaje de voz a Carmen.');say('Mensaje de María: «Mamá, tómate la pastilla, que luego te llamo».');trace('La familia habla con Carmen a través del dispositivo.');await w(4000);me('¡Ya voy! Me la tomo ahora mismo.');await w(2500);clock('09:08');card('check','Hecho','Pastilla de las 9 tomada');notify('ok','Carmen ha confirmado la pastilla a las 09:08.');trace('Toma confirmada y alerta cerrada.')},
+async meal(w){clock('14:00');trace('La agenda indica la hora de la comida.');card('fork','Ahora toca','Es la hora de comer');say('Carmen, ya son las 2. Es hora de comer. Acuérdese de beber agua.');await w(3800);me('Voy a comer ahora.');trace('Carmen responde y el aviso queda registrado.');await w(2500);clock('14:30');say('¿Ha podido comer, Carmen?');trace('Media hora después, el sistema comprueba que ha comido.');await w(3000);me('Sí, estaba muy rico.');card('check','Hecho','Comida realizada');notify('ok','Carmen ha comido (14:30).')},
+async temp(w){clock('18:30');trace('Un sensor mide la temperatura de la casa.');await setTemp(15,w);card('therm','Hace frío','15 °C en casa','warm');say('Carmen, en casa hace frío. Voy a subir la calefacción a 21 grados.');trace('El asistente pone en marcha el termostato.');await w(1500);await setTemp(21,w);card('check','Bien','21 °C en casa');notify('info','Hacía frío en casa (15 °C): calefacción ajustada a 21 °C.');await w(2500);clock('17:00');trace('Más tarde, el sensor detecta calor.');await setTemp(31,w);card('therm','Hace calor','31 °C en casa','warm');say('Hace mucho calor. Bajo la temperatura y recuerde beber agua.');trace('Se activa el aire acondicionado y se recuerda hidratarse.');await w(1500);await setTemp(24,w);card('check','Bien','24 °C en casa');notify('info','Calor en casa (31 °C): temperatura ajustada a 24 °C y aviso de hidratación.')},
+async night(w){clock('03:10');$('screen').classList.add('night');light('apagada');card('moon','Noche','Duerma tranquila','nightc');trace('Un sensor de presencia detecta que Carmen se levanta.');await w(2500);light('suave hacia el baño');card('moon','Luz suave encendida','Camino al baño','nightc');say('Buenas noches, Carmen. He encendido una luz suave hacia el baño.');trace('Se enciende solo la luz del pasillo, con poca intensidad.');await w(4000);clock('03:16');light('apagada');card('moon','Noche','Duerma tranquila','nightc');trace('Carmen vuelve a la cama y la luz se apaga. Si tardara mucho, el asistente preguntaría si está bien.');notify('info','Noche tranquila: luz del pasillo encendida 6 minutos (03:10).')},
+async cita(w){clock('10:00');trace('La agenda tiene una cita médica para mañana.');card('cal','Mañana a las 11:30','Cita en el centro de salud');say('Carmen, mañana a las 11:30 tiene cita en el centro de salud. ¿Quiere que avise a María para que la acompañe?');await w(4500);me('Sí, por favor.');notify('info','Carmen tiene cita mañana a las 11:30 y pide que la acompañes.');trace('Se avisa a la familia de la cita y de la petición.');await w(3000);say('Además, le quedan pastillas para 3 días. ¿Quiere que pidamos cita para renovar la receta?');card('cal','Renovar la receta','Hace falta pedir cita');trace('El asistente detecta que hay que pedir una cita nueva.');await w(4500);me('Sí, por favor.');notify('warn','Carmen necesita cita para renovar la receta. Confirma tú la hora con el centro de salud.');trace('En la primera versión la cita la confirma la familia desde la app.')},
+async help(w){clock('16:45');card('alert','Pidiendo ayuda','Un momento, Carmen','alert');me('¡Ayuda!');trace('Carmen dice «ayuda» en voz alta.');await w(2500);say('Estoy aquí, Carmen. Aviso ahora a su familia. ¿Está bien?');notify('alert','Carmen ha pedido ayuda (16:45). Llamada en curso.');trace('Se avisa a todos los familiares a la vez.');await w(4500);clock('16:46');trace('Pasan 20 segundos sin respuesta: se escala a emergencias.');say('No me contesta. Llamo al 112 y aviso a su familia.');await w(3000);notify('alert','Se ha llamado al 112 desde la casa de Carmen (16:46).');trace('Se llama al 112 con la dirección de la casa.')},
+async fall(w){clock('11:20');trace('Un reloj o pulsador ya existente detecta un golpe y una posible caída.');card('alert','Posible caída','Detectada en el salón','alert');say('Carmen, ¿se encuentra bien? He notado una posible caída.');await w(4000);trace('Pasan 20 segundos sin respuesta.');clock('11:21');say('No me contesta. Aviso ahora a su familia.');notify('alert','Posible caída de Carmen en el salón (11:21). No responde al asistente.');trace('Se avisa a todos los familiares a la vez.');await w(4000);say('Llamo al 112 y les paso la dirección de la casa.');clock('11:22');notify('alert','Se ha llamado al 112 desde la casa de Carmen (11:22).');trace('Se escala a emergencias.')},
+async inact(w){clock('13:00');trace('El sensor de presencia no detecta movimiento desde las 10:00.');card('alert','Sin movimiento','Desde hace 3 horas','warm');say('Carmen, ¿está usted bien? No la he notado moverse desde hace un rato.');await w(4000);clock('13:02');trace('Sin respuesta, el asistente insiste una vez más.');say('Carmen, ¿me oye? Voy a avisar a María.');await w(3500);notify('warn','Sin movimiento en casa de Carmen desde las 10:00 y sin respuesta al asistente.');trace('Se avisa a la familia, que puede llamar por teléfono.');await w(4000);clock('13:06');card('check','Falsa alarma','Carmen estaba en el jardín');notify('ok','María ha hablado con Carmen por teléfono: estaba en el jardín.');trace('La familia cierra el aviso. Sin cámaras: solo sensores de presencia.')},
+async batt(w){clock('19:00');trace('El sistema vigila la batería del dispositivo y de los sensores.');card('bat','Batería baja','Botón de ayuda: 15 %','warm');say('Carmen, la batería del botón de ayuda está baja. Por favor, póngalo a cargar esta noche.');trace('El asistente pide a Carmen que lo cargue.');await w(4500);me('Ahora lo pongo.');notify('warn','Batería baja en el botón de ayuda de Carmen (15 %).');trace('Se avisa también a la familia por si Carmen no lo carga.');await w(3000);clock('21:30');card('check','Cargando','Botón de ayuda cargando');notify('ok','El botón de ayuda de Carmen se está cargando (21:30).');trace('Al cargarse, se cierra el aviso.')}
+};
+$('btns').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const my=++tok;resetUI();b.setAttribute('aria-pressed','true');const w=ms=>new Promise((ok,no)=>setTimeout(()=>{if(my!==tok)return no('x');speaking.then(()=>my===tok?ok():no('x'))},ms));S[b.dataset.s](w).catch(x=>{if(x!=='x')console.error(x)})});
+$('rst').addEventListener('click',()=>{tok++;resetUI()});
+$('vz').addEventListener('click',()=>{voiceOn=!voiceOn;const b=$('vz');b.setAttribute('aria-pressed',voiceOn);b.textContent=voiceOn?'Voz: activada':'Voz: apagada';if(voiceOn){speak('Voz activada. Soy Compañero.',0)}else if('speechSynthesis' in window){speechSynthesis.cancel();speaking=Promise.resolve()}});
+if(!('speechSynthesis' in window)){$('vz').hidden=true}
+resetUI();
+</script>
+</body>
+</html>
